@@ -1,26 +1,333 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>OS Redirect</title>
-    <script>
-        (function () {
-            var userAgent = navigator.userAgent || navigator.platform || '';
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>blackcloister</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: #f5f1e9;
+    }
 
-            // ChromeOS user agents usually contain "CrOS"
-            var isChromeOS = userAgent.indexOf('CrOS') !== -1;
+    #literary-gate {
+      width: 100%;
+      min-height: 100vh;
+      position: relative;
+      overflow: hidden;
+      box-sizing: border-box;
+      background: #f5f1e9;
+      color: #292820;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-family: Georgia, "Times New Roman", serif;
+    }
 
-            if (isChromeOS) {
-                // Redirect ChromeOS users
-                window.location.href = "https://site2.com";
-            } else {
-                // Redirect everyone else
-                window.location.href = "https://site1.com";
-            }
-        })();
-    </script>
+    #literary-gate * {
+      box-sizing: border-box;
+    }
+
+    #literary-confetti {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .literary-content {
+      width: 90%;
+      max-width: 430px;
+      padding: 45px 15px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      font-family: Arial, sans-serif;
+      font-size: 9px;
+      letter-spacing: 4px;
+      color: #a18a60;
+      margin-bottom: 28px;
+    }
+
+    .ornament {
+      color: #b39a69;
+      font-size: 24px;
+      margin-bottom: 18px;
+    }
+
+    .literary-content h1 {
+      font-size: clamp(29px, 6vw, 39px);
+      font-weight: normal;
+      line-height: 1.2;
+      letter-spacing: -1.2px;
+      margin: 0;
+    }
+
+    .literary-description {
+      color: #827d70;
+      font-size: 13px;
+      line-height: 1.9;
+      margin-top: 19px;
+    }
+
+    .gold-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 13px;
+      color: #b59a67;
+      font-size: 12px;
+      margin: 27px auto;
+    }
+
+    .gold-divider span {
+      width: 55px;
+      height: 1px;
+      background: #d4c6aa;
+    }
+
+    #literary-form label {
+      display: block;
+      font-family: Arial, sans-serif;
+      color: #a18a60;
+      font-size: 9px;
+      letter-spacing: 3px;
+      margin-bottom: 12px;
+    }
+
+    #literary-answer {
+      display: block;
+      width: 100%;
+      padding: 16px;
+      background: rgba(255,255,255,0.5);
+      border: 1px solid #d9d0bf;
+      border-radius: 0;
+      outline: none;
+      text-align: center;
+      font-family: Georgia, serif;
+      font-size: 15px;
+      color: #39352b;
+      transition: 0.3s;
+    }
+
+    #literary-answer:focus {
+      border-color: #a58a56;
+      background: #fffefa;
+      box-shadow: 0 3px 15px rgba(120,100,65,0.08);
+    }
+
+    #literary-answer::placeholder {
+      color: #b5afa2;
+    }
+
+    #literary-form button {
+      width: 100%;
+      margin-top: 12px;
+      padding: 16px;
+      background: #292820;
+      color: #f5f1e9;
+      border: 1px solid #292820;
+      font-family: Arial, sans-serif;
+      font-size: 10px;
+      letter-spacing: 3px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    #literary-form button:hover {
+      background: #a18a60;
+      border-color: #a18a60;
+    }
+
+    #literary-form button span {
+      margin-left: 12px;
+      font-size: 14px;
+    }
+
+    #literary-feedback {
+      font-size: 12px;
+      color: #aaa18e;
+      min-height: 18px;
+      margin-top: 18px;
+    }
+
+    #literary-feedback.error {
+      color: #a45c50;
+    }
+
+    #literary-success {
+      display: none;
+      margin-top: 22px;
+      animation: literaryReveal 1s ease forwards;
+    }
+
+    .success-ornament {
+      color: #b59a67;
+      font-size: 29px;
+      margin-bottom: 10px;
+    }
+
+    #literary-success h2 {
+      font-size: 34px;
+      font-weight: normal;
+      font-style: italic;
+      color: #8e744a;
+      margin: 0;
+    }
+
+    .success-subtitle {
+      font-family: Arial, sans-serif;
+      font-size: 9px;
+      letter-spacing: 3px;
+      color: #a18a60;
+      margin-top: 12px;
+    }
+
+    .success-copy {
+      color: #777064;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    /* CHEATER SECTION */
+
+    #literary-cheater {
+      display: none;
+      margin-top: 22px;
+      animation: literaryReveal 1s ease forwards;
+    }
+
+    #literary-cheater .cheater-title {
+      font-size: 32px;
+      font-weight: normal;
+      font-style: italic;
+      color: #8e744a;
+      margin: 0 0 18px;
+    }
+
+    #literary-cheater p {
+      color: #777064;
+      font-size: 13px;
+      line-height: 2;
+    }
+
+    #literary-cheater .cheater-insult {
+      color: #a18a60;
+      font-size: 11px;
+      letter-spacing: 2px;
+      margin-top: 25px;
+    }
+
+    #literary-cheater .cheater-footer {
+      margin-top: 30px;
+      font-family: Arial, sans-serif;
+      font-size: 8px;
+      letter-spacing: 3px;
+      color: #b5aa96;
+    }
+
+    .literary-footer {
+      font-family: Arial, sans-serif;
+      font-size: 8px;
+      letter-spacing: 3px;
+      color: #b5aa96;
+      margin-top: 38px;
+    }
+
+    @keyframes literaryReveal {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
 </head>
 <body>
-    <p>Redirecting...</p>
-</body>
-</html>
+
+  <div id="literary-gate">
+
+    <canvas id="literary-confetti"></canvas>
+
+    <div class="literary-content">
+
+      <div class="eyebrow">blackcloister</div>
+
+      <div class="ornament">✳</div>
+
+      <h1>stiuse,<br>ttil &amp; ttibsten fight</h1>
+
+      <p class="literary-description">
+        visual enjoyment<br>
+        brings answers therforth
+      </p>
+
+      <div class="gold-divider">
+        <span></span> ✦ <span></span>
+      </div>
+
+      <form id="literary-form">
+
+        <label for="literary-answer">
+          down lies the door to success
+        </label>
+
+        <input
+          id="literary-answer"
+          type="text"
+          placeholder="..."
+          autocomplete="off"
+          spellcheck="false"
+        />
+
+        <button type="submit">
+          onward? <span>→</span>
+        </button>
+
+      </form>
+
+      <p id="literary-feedback" aria-live="polite">
+        c'est la vie
+      </p>
+
+      <!-- LEGITIMATE SUCCESS -->
+
+      <div id="literary-success">
+
+        <div class="success-ornament">✦</div>
+
+        <h2>you did it</h2>
+
+        <p class="success-subtitle">success</p>
+
+        <div class="gold-divider">
+          <span></span> ✧ <span></span>
+        </div>
+
+        <p class="success-copy">
+          maybe you arn't so stupid.
+          except for firehouse.
+        </p>
+
+      </div>
+
+      <!-- PASTE DETECTION FAILURE -->
+
+      <div id="literary-cheater">
+
+        <div class="success-ornament">✧</div>
+
+        <h2 class="cheater-title">
+          oh, how unfortunate.
+        </h2>
