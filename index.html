@@ -1,333 +1,126 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>blackcloister</title>
-  <style>
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
-      background: #f5f1e9;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>blackcloister</title>
+<style>
+  /* COLORS: change them here */
+  :root {
+    color-scheme: light;
+    --paper: #f5f1e9;
+    --ink: #292820;
+    --soft: #6f6a5e;
+    --gold: #8e744a;
+    --line: #d4c6aa;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --paper: #1d1c17;
+      --ink: #eee8da;
+      --soft: #aaa393;
+      --gold: #c2a873;
+      --line: #4a4535;
     }
+  }
 
-    #literary-gate {
-      width: 100%;
-      min-height: 100vh;
-      position: relative;
-      overflow: hidden;
-      box-sizing: border-box;
-      background: #f5f1e9;
-      color: #292820;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      font-family: Georgia, "Times New Roman", serif;
-    }
+  * { box-sizing: border-box; }
 
-    #literary-gate * {
-      box-sizing: border-box;
-    }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    text-align: center;
+  }
 
-    #literary-confetti {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 5;
-    }
+  main { width: 90%; max-width: 430px; padding: 48px 0; }
 
-    .literary-content {
-      width: 90%;
-      max-width: 430px;
-      padding: 45px 15px;
-      position: relative;
-      z-index: 2;
-    }
+  .ornament { color: var(--gold); font-size: 24px; }
 
-    .eyebrow {
-      font-family: Arial, sans-serif;
-      font-size: 9px;
-      letter-spacing: 4px;
-      color: #a18a60;
-      margin-bottom: 28px;
-    }
+  h1 {
+    font-size: clamp(34px, 8vw, 46px);
+    font-weight: normal;
+    letter-spacing: -1px;
+    margin: 18px 0 12px;
+    overflow-wrap: anywhere;
+  }
 
-    .ornament {
-      color: #b39a69;
-      font-size: 24px;
-      margin-bottom: 18px;
-    }
+  .intro { color: var(--soft); line-height: 1.8; margin: 0; white-space: pre-line; }
 
-    .literary-content h1 {
-      font-size: clamp(29px, 6vw, 39px);
-      font-weight: normal;
-      line-height: 1.2;
-      letter-spacing: -1.2px;
-      margin: 0;
-    }
+  .divider {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 13px;
+    color: var(--gold);
+    margin: 30px 0;
+  }
+  .divider::before, .divider::after {
+    content: "";
+    width: 55px;
+    border-top: 1px solid var(--line);
+  }
 
-    .literary-description {
-      color: #827d70;
-      font-size: 13px;
-      line-height: 1.9;
-      margin-top: 19px;
-    }
+  nav a {
+    display: block;
+    padding: 16px;
+    margin-top: 12px;
+    border: 1px solid var(--line);
+    color: var(--ink);
+    text-decoration: none;
+    transition: background .3s, color .3s;
+  }
+  nav a:hover, nav a:focus-visible {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
 
-    .gold-divider {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 13px;
-      color: #b59a67;
-      font-size: 12px;
-      margin: 27px auto;
-    }
-
-    .gold-divider span {
-      width: 55px;
-      height: 1px;
-      background: #d4c6aa;
-    }
-
-    #literary-form label {
-      display: block;
-      font-family: Arial, sans-serif;
-      color: #a18a60;
-      font-size: 9px;
-      letter-spacing: 3px;
-      margin-bottom: 12px;
-    }
-
-    #literary-answer {
-      display: block;
-      width: 100%;
-      padding: 16px;
-      background: rgba(255,255,255,0.5);
-      border: 1px solid #d9d0bf;
-      border-radius: 0;
-      outline: none;
-      text-align: center;
-      font-family: Georgia, serif;
-      font-size: 15px;
-      color: #39352b;
-      transition: 0.3s;
-    }
-
-    #literary-answer:focus {
-      border-color: #a58a56;
-      background: #fffefa;
-      box-shadow: 0 3px 15px rgba(120,100,65,0.08);
-    }
-
-    #literary-answer::placeholder {
-      color: #b5afa2;
-    }
-
-    #literary-form button {
-      width: 100%;
-      margin-top: 12px;
-      padding: 16px;
-      background: #292820;
-      color: #f5f1e9;
-      border: 1px solid #292820;
-      font-family: Arial, sans-serif;
-      font-size: 10px;
-      letter-spacing: 3px;
-      cursor: pointer;
-      transition: 0.3s;
-    }
-
-    #literary-form button:hover {
-      background: #a18a60;
-      border-color: #a18a60;
-    }
-
-    #literary-form button span {
-      margin-left: 12px;
-      font-size: 14px;
-    }
-
-    #literary-feedback {
-      font-size: 12px;
-      color: #aaa18e;
-      min-height: 18px;
-      margin-top: 18px;
-    }
-
-    #literary-feedback.error {
-      color: #a45c50;
-    }
-
-    #literary-success {
-      display: none;
-      margin-top: 22px;
-      animation: literaryReveal 1s ease forwards;
-    }
-
-    .success-ornament {
-      color: #b59a67;
-      font-size: 29px;
-      margin-bottom: 10px;
-    }
-
-    #literary-success h2 {
-      font-size: 34px;
-      font-weight: normal;
-      font-style: italic;
-      color: #8e744a;
-      margin: 0;
-    }
-
-    .success-subtitle {
-      font-family: Arial, sans-serif;
-      font-size: 9px;
-      letter-spacing: 3px;
-      color: #a18a60;
-      margin-top: 12px;
-    }
-
-    .success-copy {
-      color: #777064;
-      font-size: 13px;
-      line-height: 1.8;
-    }
-
-    /* CHEATER SECTION */
-
-    #literary-cheater {
-      display: none;
-      margin-top: 22px;
-      animation: literaryReveal 1s ease forwards;
-    }
-
-    #literary-cheater .cheater-title {
-      font-size: 32px;
-      font-weight: normal;
-      font-style: italic;
-      color: #8e744a;
-      margin: 0 0 18px;
-    }
-
-    #literary-cheater p {
-      color: #777064;
-      font-size: 13px;
-      line-height: 2;
-    }
-
-    #literary-cheater .cheater-insult {
-      color: #a18a60;
-      font-size: 11px;
-      letter-spacing: 2px;
-      margin-top: 25px;
-    }
-
-    #literary-cheater .cheater-footer {
-      margin-top: 30px;
-      font-family: Arial, sans-serif;
-      font-size: 8px;
-      letter-spacing: 3px;
-      color: #b5aa96;
-    }
-
-    .literary-footer {
-      font-family: Arial, sans-serif;
-      font-size: 8px;
-      letter-spacing: 3px;
-      color: #b5aa96;
-      margin-top: 38px;
-    }
-
-    @keyframes literaryReveal {
-      from {
-        opacity: 0;
-        transform: translateY(15px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-  </style>
+  footer { color: var(--gold); font-size: 13px; font-style: italic; margin-top: 38px; }
+</style>
 </head>
 <body>
 
-  <div id="literary-gate">
+<main>
+  <div class="ornament" id="ornament"></div>
+  <h1 id="name"></h1>
+  <p class="intro" id="intro"></p>
+  <div class="divider">✦</div>
+  <nav id="links"></nav>
+  <footer id="footer"></footer>
+</main>
 
-    <canvas id="literary-confetti"></canvas>
+<script>
+  // ===== EDIT YOUR PAGE HERE =====
+  const page = {
+    ornament: "✳",
+    name: "blackcloister",
+    intro: "a quiet corner of the internet\ncome in, stay a while",
+    links: [
+      { label: "writing",   url: "#" },
+      { label: "the gate",  url: "#" },
+      { label: "about",     url: "#" },
+      { label: "say hello", url: "mailto:you@example.com" }
+    ],
+    footer: "c’est la vie"
+  };
+  // ===============================
 
-    <div class="literary-content">
-
-      <div class="eyebrow">blackcloister</div>
-
-      <div class="ornament">✳</div>
-
-      <h1>stiuse,<br>ttil &amp; ttibsten fight</h1>
-
-      <p class="literary-description">
-        visual enjoyment<br>
-        brings answers therforth
-      </p>
-
-      <div class="gold-divider">
-        <span></span> ✦ <span></span>
-      </div>
-
-      <form id="literary-form">
-
-        <label for="literary-answer">
-          down lies the door to success
-        </label>
-
-        <input
-          id="literary-answer"
-          type="text"
-          placeholder="..."
-          autocomplete="off"
-          spellcheck="false"
-        />
-
-        <button type="submit">
-          onward? <span>→</span>
-        </button>
-
-      </form>
-
-      <p id="literary-feedback" aria-live="polite">
-        c'est la vie
-      </p>
-
-      <!-- LEGITIMATE SUCCESS -->
-
-      <div id="literary-success">
-
-        <div class="success-ornament">✦</div>
-
-        <h2>you did it</h2>
-
-        <p class="success-subtitle">success</p>
-
-        <div class="gold-divider">
-          <span></span> ✧ <span></span>
-        </div>
-
-        <p class="success-copy">
-          maybe you arn't so stupid.
-          except for firehouse.
-        </p>
-
-      </div>
-
-      <!-- PASTE DETECTION FAILURE -->
-
-      <div id="literary-cheater">
-
-        <div class="success-ornament">✧</div>
-
-        <h2 class="cheater-title">
-          oh, how unfortunate.
-        </h2>
+  document.title = page.name;
+  for (const key of ["ornament", "name", "intro", "footer"]) {
+    document.getElementById(key).textContent = page[key];
+  }
+  for (const link of page.links) {
+    const a = document.createElement("a");
+    a.href = link.url;
+    a.textContent = link.label;
+    document.getElementById("links").append(a);
+  }
+</script>
+</body>
+</html>
