@@ -195,3 +195,117 @@
     #links-right { justify-content: flex-start; }
   }
  
+  /* music panel */
+  .player-wrap { position: relative; isolation: isolate; margin-top: 8px; }
+  .player {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+  }
+  .cover {
+    width: clamp(100px, 32vw, 190px);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    color: var(--soft);
+    font-size: 13px;
+  }
+  .cover img { width: 100%; height: 100%; object-fit: cover; }
+  .player-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 13px;
+    transition: color .3s, transform .3s;
+  }
+  .player-link svg {
+    width: 48px;
+    height: 48px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .player-link img { width: 48px; height: 48px; }
+  .player-link:hover, .player-link:focus-visible { color: var(--gold); transform: translateY(-3px); }
+ 
+  /* glow behind the panel: one counterclockwise lap every 5 seconds */
+  .player-glow {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    z-index: -1;
+    pointer-events: none;
+    filter: blur(12px);
+  }
+  .player-glow rect {
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: 20;
+    stroke-linecap: round;
+    stroke-dasharray: 22 78;
+    animation: circle-name 5s linear infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .player-glow rect { animation: none; stroke-dasharray: none; stroke-opacity: .5; }
+  }
+ 
+  /* one-color glow: brightness falls off as 1 - sin() away from its center */
+  .player-glow { filter: blur(8px); }
+  .player-glow rect { stroke: var(--gold); stroke-width: 26; stroke-linecap: butt; }
+  @media (prefers-reduced-motion: reduce) {
+    .player-glow rect { stroke-dasharray: none !important; stroke-opacity: .02 !important; }
+  }
+ 
+  /* the star at the center of the glow */
+  .player-star {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    width: calc(100% - 10px);
+    height: calc(100% - 10px);
+    overflow: visible;
+    z-index: -1;
+    pointer-events: none;
+    filter: blur(1px) drop-shadow(0 0 6px #fff3c4) drop-shadow(0 0 16px var(--gold)) drop-shadow(0 0 30px var(--gold));
+  }
+  .player-star rect {
+    fill: none;
+    stroke: #fffdf2;
+    stroke-width: 9;
+    stroke-linecap: round;
+    stroke-dasharray: 0.01 99.99;   /* a single round dot */
+    animation: circle-name 5s linear -4.25s infinite;
+  }
+  .player-star rect.halo { stroke: var(--gold); stroke-width: 24; stroke-opacity: .3; }
+  @media (prefers-reduced-motion: reduce) {
+    .player-star { display: none; }
+  }
+ 
+  /* glow and star appear only when the cursor is near */
+  .player-wrap > svg { visibility: hidden; opacity: 0; transition: opacity .5s, visibility 0s .5s; }
+  .player-wrap.lit > svg { visibility: visible; opacity: 1; transition: opacity .8s; }
+  .player-wrap svg rect { animation-play-state: paused; }
+  .player-wrap.spin svg rect { animation-play-state: running; }
+ 
+  /* name line: tapered ends and a slower, smoother fade */
+  .brand svg { transition: opacity .9s ease-in-out; filter: drop-shadow(0 0 3px var(--gold)); }
+  .brand rect { stroke: var(--gold); stroke-width: 2; stroke-linecap: butt; }
+  @media (prefers-reduced-motion: reduce) {
+    .brand rect { stroke-dasharray: none !important; stroke-opacity: .08 !important; }
+  }
+ 
